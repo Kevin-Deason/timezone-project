@@ -1,0 +1,8 @@
+@if(timeZones?.length > 0){
+  <select ngModel="timeZone">
+    <option *ngFor="let tz of timeZones" [value]="tz">{{tz}}</option>
+  </select>
+} @else {
+  <h1>Loading Timezones...</h1>
+}
+
