@@ -1,32 +1,32 @@
   export class TimeZone {
-    "countryCode": String;
-    "countryName": String;
-    "zoneName": String;
+    "countryCode": string;
+    "countryName": string;
+    "zoneName": string;
     "gmtOffset": number;
     "timestamp": number;
 }
 
 export class TimeZoneResponse {
-  "status": String;
-  "message": String;
+  "status": string;
+  "message": string;
   "zones": Array<TimeZone>;
 }
 
 export class TimeZoneInfo {
-  "status": String;
-  "message": String;
-  "countryCode": String;
-  "countryName": String;
-  "regionName": String;
-  "cityName": String;
-  "zoneName": String;
-  "abbreviation": String;
+  "status": string;
+  "message": string;
+  "countryCode": string;
+  "countryName": string;
+  "regionName": string;
+  "cityName": string;
+  "zoneName": string;
+  "abbreviation": string;
   "gmtOffset": number;
-  "dst": String;
-  "zoneStart": Number;
-  "zoneEnd": Number;
-  "nextAbbreviation": String;
-  "timestamp": Number;
-  "formatted": String // DateTime formatted as string
+  "dst": string;
+  "zoneStart": number;
+  "zoneEnd": number;
+  "nextAbbreviation": string;
+  "timestamp": number;
+  "formatted": string // DateTime formatted as string
 
 }

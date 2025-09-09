@@ -1,8 +1,21 @@
-@if(timeZones?.length > 0){
-  <select ngModel="timeZone">
-    <option *ngFor="let tz of timeZones" [value]="tz">{{tz}}</option>
-  </select>
-} @else {
-  <h1>Loading Timezones...</h1>
-}
+<div class="container d-flex justify-content-center">
+  <div>
+    @if (timeZones.length > 0) {
+      <select [(ngModel)]="selectedTimeZone" (change)="onTimeZoneChange($event)">
+        @for (timeZone of timeZones; track timeZone.zoneName) {
+          <option [value]="timeZone.zoneName">{{ timeZone.zoneName }}</option>
+        }
+      </select>
+    } @else {
+      <h1>Loading Timezones...</h1>
+    }
+  </div>
+</div>
+
+<div class="container d-flex justify-content-center">
+  <h2>TimeZone Selected: <span>{{selectedTimeZone}}</span></h2>
+</div>
+<div class="container d-flex justify-content-center">
+  <div>{{currentDisplayTime}}</div>
+</div>
 

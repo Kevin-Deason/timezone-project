@@ -1,24 +1,26 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, OnDestroy, OnInit} from '@angular/core';
 import {ApiService} from '../../services/api.service';
 import {TimeZone} from '../models/time-zone.model';
-import {NgForOf, NgIf} from '@angular/common';
 import {FormsModule} from '@angular/forms';
+import {filter, interval, startWith, Subscription, switchMap} from 'rxjs';
 
 @Component({
   selector: 'app-time-zones',
   imports: [
-    NgForOf,
-    NgIf,
     FormsModule
   ],
   templateUrl: './time-zones.component.html',
   styleUrl: './time-zones.component.css'
 })
-export class TimeZonesComponent implements OnInit {
+export class TimeZonesComponent implements OnInit, OnDestroy {
 
-  timeZones:TimeZone[] | undefined = [];
+  timeZones:TimeZone[] = [];
 
-  private selectedTimeZone: any;
+  protected selectedTimeZone: String = "";
+
+  timezoneSubscription: Subscription | undefined;
+
+  currentDisplayTime: String = "";
 
   constructor(private api: ApiService) {
     this.timeZones = new Array<TimeZone>();
@@ -38,14 +40,21 @@ export class TimeZonesComponent implements OnInit {
     });
   }
 
-  // getTimezoneByRegion(region: String){
-  //   if(region === ''){
-  //     console.warn('No region selected');
-  //     return;
-  //   }
-  //   this.api.getTimeForTimeZone(region).subscribe(data => {
-  //     this.selectedTimeZone = data;
-  //   });
-  // }
+  onTimeZoneChange($event: Event) {
+    console.log($event, this.selectedTimeZone);
+    console.log(this.selectedTimeZone);
+
+    this.timezoneSubscription = interval(5000).pipe(
+      startWith(0),
+      filter(() => !!this.selectedTimeZone),
+      switchMap(() => this.api.getTimeForTimeZone(this.selectedTimeZone!))
+    ).subscribe(data => {
+      this.currentDisplayTime = data.formatted;
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.timezoneSubscription?.unsubscribe();
+  }
 }
 
