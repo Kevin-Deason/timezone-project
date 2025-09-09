@@ -2,7 +2,7 @@ import {Component, OnDestroy, OnInit} from '@angular/core';
 import {ApiService} from '../../services/api.service';
 import {TimeZone} from '../models/time-zone.model';
 import {FormsModule} from '@angular/forms';
-import {filter, interval, startWith, Subscription, switchMap} from 'rxjs';
+import {catchError, EMPTY, filter, interval, startWith, Subscription, switchMap} from 'rxjs';
 
 @Component({
   selector: 'app-time-zones',
@@ -47,7 +47,14 @@ export class TimeZonesComponent implements OnInit, OnDestroy {
     this.timezoneSubscription = interval(5000).pipe(
       startWith(0),
       filter(() => !!this.selectedTimeZone),
-      switchMap(() => this.api.getTimeForTimeZone(this.selectedTimeZone!))
+      switchMap(() =>
+        this.api.getTimeForTimeZone(this.selectedTimeZone!).pipe(
+          catchError(err => {
+            console.error('Time API error:', err.status, err.message || err);
+            return EMPTY; // Ignore and continue
+          })
+        )
+      )
     ).subscribe(data => {
       this.currentDisplayTime = data.formatted;
     });
